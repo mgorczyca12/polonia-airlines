@@ -1,0 +1,12 @@
+services:
+  local-seed:
+    profiles: ["local-seed"]
+    build:
+      context: .
+      dockerfile: docker/local-seed/Dockerfile
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-polonia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy

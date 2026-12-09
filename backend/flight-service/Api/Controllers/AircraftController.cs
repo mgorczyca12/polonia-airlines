@@ -5,7 +5,7 @@ namespace flight_service.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class AircraftController(IMediator mediator) : ControllerBase
+public class AircraftController(/*IMediator mediator*/) : ControllerBase
 {
     [HttpGet("aircrafts")]
     public Task<IActionResult> GetAircrafts(

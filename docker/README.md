@@ -46,6 +46,29 @@ docker compose ps
 docker compose logs -f booking-service seating-service
 ```
 
+### Optional local sample data
+
+For manual testing, an explicit one-shot seed creates synthetic ORD/KRK flights
+in both directions for the next 14 UTC dates, an Economy Light USD fare and
+20 cabin-only inventory places per flight. It creates no physical seat map.
+Apply all three migrations first; the seed does not migrate schemas. It refuses
+existing flight, airport, fare, price, reservation or inventory data and does
+not overwrite or delete data. It is not a production provisioning tool.
+
+Stop the three backends while provisioning, then run from the repository root:
+
+```powershell
+docker compose stop flight-service booking-service seating-service
+docker compose -f compose.yaml -f compose.local-seed.yaml run --rm --build local-seed
+```
+
+The seed writes to three separate databases, so a failure can leave partial data.
+Inspect the failure and database state before retrying; do not reset volumes
+without deliberately deciding to discard their contents. Rerunning after a
+successful seed is refused. Start the backends again using the same Compose files
+you normally use, including telemetry overlays if enabled. Search for ORD to
+KRK or KRK to ORD on one of the printed UTC dates.
+
 To run only the current sample-data frontend (no schemas needed):
 
 ```powershell

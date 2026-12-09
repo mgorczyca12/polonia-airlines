@@ -73,7 +73,9 @@ business data. Provision actual flight rows, booking products/USD flight prices
 and seating capacity/seat membership using the owning services' canonical IDs.
 Flight/cabin references in prices and seating must match exactly. There is no
 automatic business seeding, live aircraft-to-inventory synchronization or public
-administration API added by this integration. See the
+administration API added by this integration. An explicit local-only sample-data
+command is documented in [local Docker setup](../../docker/README.md#optional-local-sample-data).
+See the
 [booking](../../backend/booking-service/README.md) and
 [seating](../../backend/seating-service/README.md) provisioning prerequisites.
 
