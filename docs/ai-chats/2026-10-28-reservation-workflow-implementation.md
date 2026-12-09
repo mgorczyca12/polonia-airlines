@@ -1,6 +1,6 @@
 # Reservation PNR value object
 
-Previous session: [shared API exception handler and guest reservations](./2026-10-27-shared-api-exception-handler.md).
+Previous session: [shared API exception handler and guest reservations](./2026-10-27-shared-api-and-guest-reservations.md).
 
 ## Goal and completed changes
 
@@ -41,7 +41,7 @@ Open business decisions: initial price rules and fare conditions, offer and hold
 
 ### Prior Redis decision recovered
 
-Reviewed [the October 7 hold-storage decision](./2026-10-07-domain-persistence-preparation.md#hold-storage-decision): the user explicitly chose Redis for temporary holds and the database for confirmed allocations, superseding the earlier database-hold recommendation. The subsequent clarification specifically retains Redis for temporary physical-seat holds and separates durable cabin allocations from optional seat assignments.
+Reviewed [the October 7 hold-storage decision](./2026-10-07-booking-and-seating-domain-model.md#hold-storage-decision): the user explicitly chose Redis for temporary holds and the database for confirmed allocations, superseding the earlier database-hold recommendation. The subsequent clarification specifically retains Redis for temporary physical-seat holds and separates durable cabin allocations from optional seat assignments.
 
 That remains the agreed direction; today's SQL-hold recommendation was not an accepted change. Saga planning must preserve Redis owner/token-aware atomic acquisition and release, and specify the still-deferred cross-store confirmation/recovery protocol. Whether to hold unassigned cabin capacity temporarily in Redis also needs explicit design rather than assuming physical-seat holds cover it. No Redis implementation or tests were added.
 

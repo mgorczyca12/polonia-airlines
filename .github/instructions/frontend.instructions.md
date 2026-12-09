@@ -9,11 +9,11 @@ applyTo: "frontend/**"
 with TanStack Start, file-based TanStack Router, Mantine and Vite.
 [Frontend architecture](../../docs/architecture/frontend.md) describes current
 routes, scope and the guest-session design. The
-[frontend refactor plan](../../docs/ai-chats/2026-11-14-frontend-refactor-plan.md)
+[frontend refactor plan](../../docs/ai-chats/2026-11-14-frontend-architecture-refactor.md)
 describes the target structure and migration order.
 
 The codebase follows this structure; the
-[frontend refactor plan](../../docs/ai-chats/2026-11-14-frontend-refactor-plan.md)
+[frontend refactor plan](../../docs/ai-chats/2026-11-14-frontend-architecture-refactor.md)
 records how it got here. All new and changed code must follow these rules.
 
 ## Platform strategy

@@ -45,4 +45,4 @@ Files: `search-params.ts`, `flight-search/index.ts`, `flight.helpers.ts`, `fligh
 
 Checks: `tsc --noEmit`, ESLint on `src/features` and `src/routes`, and `npm run build` passed. Browser run confirmed: checkbox applies one fare to all, per-passenger mixed selection totals correctly, partial selection gates Continue, and navigation to `/booking?flight=POL01&fares=[1,2,1]` renders per-passenger fares. A final element screenshot of the per-passenger card failed to capture (tool limitation), so that visual state was verified via the Figma render and DOM snapshot. No frontend unit tests exist, so none were added.
 
-Previous repository session: [2026-10-17 flight schedule operating days](./2026-10-17-flight-schedule-operating-days.md).
+Previous repository session: [2026-10-17 flight schedule operating days](./2026-10-17-flight-service-and-search-redesign.md).

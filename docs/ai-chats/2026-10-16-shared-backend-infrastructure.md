@@ -79,4 +79,4 @@
 - Build/tests were not rerun for newline-only changes. User subsequently requested committing and pushing the repair; the commit includes only the three newline fixes and this summary. Remote outcome is reported in the final response.
 
 Uncommitted OperatingDays and schedule-command work was carried forward to the
-[2026-10-17 session summary](2026-10-17-flight-schedule-operating-days.md).
+[2026-10-17 session summary](2026-10-17-flight-service-and-search-redesign.md).

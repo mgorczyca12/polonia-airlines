@@ -14,7 +14,7 @@ Goal: Review the repository's open pull requests and issue.
 - The initial review withheld PR #57 for missing executed compatibility validation, not because this repository had moved to .NET 11.
 - The application targets `net10.0`; `Microsoft.Extensions.Http.Resilience` 11.0.1 does not itself establish a need to migrate the whole application to .NET 11.
 - MassTransit 8.5.12 was validated on .NET 10; its major-version exclusion is for keeping the Apache-2.0 v8 line rather than commercial v9+. Its EF integration has explicit targets through `net10.0`, but no explicit `net11.0` target; .NET 11 and EF Core 11 compatibility has not been validated.
-- Prior summaries confirm this distinction: [the 2026-11-08 branch comparison](./2026-11-08-branch-comparison.md) records successful isolated and repository Release builds for MassTransit 8.5.12 on the net10.0 application, while [the 2026-11-13 dependency automation summary](./2026-11-13-dependency-major-upgrade-automation.md) records preserving both framework-major routing and the MassTransit licensing exclusion.
+- Prior summaries confirm this distinction: [the 2026-11-08 branch comparison](./2026-11-08-backend-infrastructure-observability.md) records successful isolated and repository Release builds for MassTransit 8.5.12 on the net10.0 application, while [the 2026-11-13 dependency automation summary](./2026-11-13-dependency-major-upgrade-automation.md) records preserving both framework-major routing and the MassTransit licensing exclusion.
 - PR #52 was merged by squash: a GitHub Actions setup update from 1.2.1 to 1.3.1 across five generated workflow lock files.
 - PR #52 had passing backend, frontend, and dependency-policy checks, and its merge commit is `b78ce47d880b4547c2d983407f2d1e04fe993c47`.
 

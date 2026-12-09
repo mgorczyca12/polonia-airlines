@@ -48,3 +48,11 @@ Determine why the scheduled "Dependency fixer, tier 1" GitHub Actions agent runs
 ## Context
 
 Previous local summary: [2026-12-04-local-sample-data.md](./2026-12-04-local-sample-data.md).
+
+## Session-summary filename cleanup
+
+- Two subagents reviewed all 30 dated session summaries and renamed 17 to better reflect the work completed, rather than only the initial topic.
+- Preserved dates, separate same-day records, and historical contents; retained 13 already representative filenames.
+- Updated references in session summaries and the frontend instructions.
+- Verified all 30 summaries are preserved, historical contents differ only in renamed link targets, no old filename references remain, and all 30 dated-summary Markdown links resolve. `git diff --check` passed.
+- The user subsequently requested committing and pushing this cleanup to `main`.

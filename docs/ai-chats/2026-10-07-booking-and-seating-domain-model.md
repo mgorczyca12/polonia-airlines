@@ -1,6 +1,6 @@
 # Domain persistence preparation and daily summary rollover
 
-Previous context: [2026-10-06 summary](./2026-10-06-dependabot-docs-checkout.md).
+Previous context: [2026-10-06 summary](./2026-10-06-booking-domain-and-agent-workflows.md).
 
 ## Goal and scope
 

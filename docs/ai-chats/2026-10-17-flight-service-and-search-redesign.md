@@ -1,6 +1,6 @@
 # Flight schedules and operating days
 
-Previous session: [2026-10-16](2026-10-16-editor-indentation.md).
+Previous session: [2026-10-16](2026-10-16-shared-backend-infrastructure.md).
 
 ## Goal and rollover
 - Carry forward all uncommitted OperatingDays and flight-schedule work at the user's request. No application code was changed during this rollover.

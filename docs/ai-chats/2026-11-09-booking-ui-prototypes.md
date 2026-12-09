@@ -1,6 +1,6 @@
 # Backend test readability
 
-Previous session: [2026-11-08 branch comparison](./2026-11-08-branch-comparison.md).
+Previous session: [2026-11-08 branch comparison](./2026-11-08-backend-infrastructure-observability.md).
 
 ## Goal and changes
 

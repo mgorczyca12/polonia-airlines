@@ -1,6 +1,6 @@
 # gh-aw workflow upgrade
 
-Date: 2026-11-16. Follow-up to the [frontend refactor plan](./2026-11-14-frontend-refactor-plan.md).
+Date: 2026-11-16. Follow-up to the [frontend refactor plan](./2026-11-14-frontend-architecture-refactor.md).
 
 ## Goal and decisions
 

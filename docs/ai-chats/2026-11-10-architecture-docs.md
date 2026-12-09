@@ -1,6 +1,6 @@
 # Architecture documentation refresh
 
-Previous session: [2026-11-09 unit test readability](./2026-11-09-unit-test-readability.md).
+Previous session: [2026-11-09 unit test readability](./2026-11-09-booking-ui-prototypes.md).
 
 ## Goal and changes
 

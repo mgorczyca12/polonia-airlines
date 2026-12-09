@@ -1,6 +1,6 @@
 # Shared API exception handler
 
-Previous session context: [2026-10-23 Dependabot automation diagnosis](./2026-10-23-dependabot-automation-diagnosis.md).
+Previous session context: [2026-10-23 Dependabot automation diagnosis](./2026-10-23-booking-domain-implementation.md).
 
 ## Goal and decision
 

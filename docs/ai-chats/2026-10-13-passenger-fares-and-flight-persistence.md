@@ -1,6 +1,6 @@
 # Per-passenger fares and baggage allowance (2026-10-13)
 
-Context: [booking domain and persistence preparation](./2026-10-07-domain-persistence-preparation.md).
+Context: [booking domain and persistence preparation](./2026-10-07-booking-and-seating-domain-model.md).
 The session started 2026-10-09 and was resumed on 2026-10-13; the design and implementation were done on 2026-10-09.
 
 ## Goal

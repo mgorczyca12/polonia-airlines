@@ -1,6 +1,6 @@
 # Committing shared command pipelines - 2026-10-16
 
-Previous work: [shared EF Core and command pipelines](2026-10-15-shared-ef-core.md).
+Previous work: [shared EF Core and command pipelines](2026-10-15-shared-command-transactions-and-retries.md).
 
 ## Goal and scope
 
