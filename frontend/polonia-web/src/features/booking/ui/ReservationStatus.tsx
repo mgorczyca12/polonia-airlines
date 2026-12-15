@@ -92,7 +92,7 @@ export function ReservationStatus({
           <span>Reservation reference</span>
           <strong>{reservation.code}</strong>
           <ActionIcon
-            variant="subtle"
+            variant="outline"
             color="gray"
             aria-label={
               copyState === 'copied' ? 'Reference copied' : 'Copy reference'
@@ -225,7 +225,7 @@ export function ReservationStatus({
             variant="subtle"
             leftSection={<PlaneLanding size={16} aria-hidden="true" />}
           >
-            Search another flight
+            Search For Another Flight
           </Button>
 
           <section className={styles.help}>

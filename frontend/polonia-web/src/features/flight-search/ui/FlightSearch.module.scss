@@ -4,11 +4,14 @@
 .panel {
   display: flex;
   flex-direction: column;
+  align-self: center;
   gap: 1.5rem;
   padding: 1.75rem;
   background: var(--color-surface);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-raised);
+  width: 100%;
+  max-width: 62rem;
 }
 
 .tabList {
@@ -58,6 +61,8 @@
   --sc-radius: 0.375rem;
 
   align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
   border: 1px solid var(--color-border);
   background: var(--color-surface-subtle);
   border-radius: 0.5rem;
@@ -119,7 +124,7 @@
   min-height: 3.0625rem;
   padding-inline-start: 0.875rem;
   overflow: hidden;
-  border-color: var(--color-border);
+  border-color: var(--color-input-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);

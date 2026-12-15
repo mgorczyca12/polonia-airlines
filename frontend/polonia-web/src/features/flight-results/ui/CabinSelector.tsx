@@ -1,6 +1,7 @@
 import { UnstyledButton } from '@mantine/core'
 import type { CabinFares } from '#/entities/fare'
 import { formatMoney } from '#/shared/lib/formatting'
+import { HorizontalCarousel } from './HorizontalCarousel'
 import styles from './CabinSelector.module.scss'
 
 interface CabinSelectorProps {
@@ -15,7 +16,7 @@ export function CabinSelector({
   onSelect,
 }: CabinSelectorProps) {
   return (
-    <div className={styles.selector} role="group" aria-label="Cabin">
+    <HorizontalCarousel label="Cabin" className={styles.selector}>
       {cabins.map((cabin) => {
         const isSelected = cabin.cabinClass === selectedCabin
 
@@ -33,6 +34,6 @@ export function CabinSelector({
           </UnstyledButton>
         )
       })}
-    </div>
+    </HorizontalCarousel>
   )
 }

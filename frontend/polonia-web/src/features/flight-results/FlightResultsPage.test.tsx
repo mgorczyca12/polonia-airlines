@@ -9,12 +9,14 @@ import { renderWithProviders, stubMatchMedia } from '#/shared/testing/render'
 import { FlightResultsPage } from './ui/FlightResultsPage'
 
 const navigate = vi.fn()
+let historyState: Record<string, unknown> = {}
 
 vi.mock('@tanstack/react-router', () => ({
   Link: ({ children, to }: { children?: ReactNode; to?: string }) => (
     <a href={to}>{children}</a>
   ),
   useNavigate: () => navigate,
+  useRouterState: () => historyState,
 }))
 
 vi.mock('#/shared/api', async () => {
@@ -59,6 +61,7 @@ function renderPage() {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  historyState = {}
   stubMatchMedia()
   vi.mocked(searchFlights).mockResolvedValue([
     {
@@ -82,6 +85,18 @@ afterEach(() => {
 })
 
 describe('flight results', () => {
+  it('lets keyboard users focus the cabin and fare scrolling regions', async () => {
+    renderPage()
+
+    const cabin = await screen.findByRole('group', { name: 'Cabin' })
+    const fares = screen.getByRole('group', { name: 'Economy fares' })
+
+    cabin.focus()
+    expect(document.activeElement).toBe(cabin)
+    fares.focus()
+    expect(document.activeElement).toBe(fares)
+  })
+
   it('prices a fare for every traveller before creating an offer and opening it', async () => {
     vi.mocked(createOffer).mockResolvedValue({
       id: OFFER_ID,
@@ -94,7 +109,7 @@ describe('flight results', () => {
 
     expect(await screen.findByText('PA101')).toBeDefined()
     const continueButton = screen.getByRole('button', {
-      name: 'Review price and add passengers',
+      name: 'Add Passengers',
     })
     expect(continueButton.hasAttribute('disabled')).toBe(true)
 
@@ -107,12 +122,112 @@ describe('flight results', () => {
       expect(navigate).toHaveBeenCalledWith({
         to: '/booking',
         search: { offer: OFFER_ID },
+        state: expect.any(Function),
       }),
     )
+    const navigation = navigate.mock.calls[0][0]
+    expect(navigation.state({})).toEqual({
+      flightReturn: {
+        search,
+        flightId: 7,
+        productIds: [
+          '11111111-1111-1111-1111-111111111111',
+          '11111111-1111-1111-1111-111111111111',
+        ],
+      },
+    })
     expect(createOffer).toHaveBeenCalledWith(7, [
       '11111111-1111-1111-1111-111111111111',
       '11111111-1111-1111-1111-111111111111',
     ])
+  })
+
+  it('restores a previously selected fare for the same search', async () => {
+    historyState = {
+      flightReturn: {
+        search,
+        flightId: 7,
+        productIds: [
+          '11111111-1111-1111-1111-111111111111',
+          '11111111-1111-1111-1111-111111111111',
+        ],
+      },
+    }
+    renderPage()
+
+    expect(
+      await screen.findByRole('button', { name: 'Selected' }),
+    ).toBeDefined()
+    expect(screen.getByText('$840.00')).toBeDefined()
+    expect(
+      screen
+        .getByRole('button', { name: 'Add Passengers' })
+        .hasAttribute('disabled'),
+    ).toBe(false)
+  })
+
+  it('does not allow a restored fare that is no longer available', async () => {
+    historyState = {
+      flightReturn: {
+        search,
+        flightId: 7,
+        productIds: ['unavailable', 'unavailable'],
+      },
+    }
+    renderPage()
+
+    expect(
+      await screen.findByText(
+        /previously selected flight or fare is no longer available/,
+      ),
+    ).toBeDefined()
+    expect(
+      screen
+        .getByRole('button', { name: 'Add Passengers' })
+        .hasAttribute('disabled'),
+    ).toBe(true)
+    expect(createOffer).not.toHaveBeenCalled()
+  })
+
+  it('restores different fares for individual passengers', async () => {
+    historyState = {
+      flightReturn: {
+        search,
+        flightId: 7,
+        productIds: [
+          '11111111-1111-1111-1111-111111111111',
+          '33333333-3333-3333-3333-333333333333',
+        ],
+      },
+    }
+    renderPage()
+
+    expect(await screen.findByText('$1,030.00')).toBeDefined()
+    expect(screen.getByText('Mixed fares', { exact: false })).toBeDefined()
+    expect(
+      screen.getByRole<HTMLInputElement>('checkbox', {
+        name: 'Use the same fare for all passengers',
+      }).checked,
+    ).toBe(false)
+  })
+
+  it('does not restore a selection from a different search', async () => {
+    historyState = {
+      flightReturn: {
+        search: { ...search, departure: '2026-12-02' },
+        flightId: 7,
+        productIds: ['previous', 'previous'],
+      },
+    }
+    renderPage()
+
+    expect(await screen.findByText('PA101')).toBeDefined()
+    expect(screen.queryByRole('button', { name: 'Selected' })).toBeNull()
+    expect(
+      screen
+        .getByRole('button', { name: 'Add Passengers' })
+        .hasAttribute('disabled'),
+    ).toBe(true)
   })
 
   it('shows an explicit empty state rather than sample flights', async () => {

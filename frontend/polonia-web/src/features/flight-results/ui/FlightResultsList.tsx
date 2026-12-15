@@ -52,7 +52,9 @@ export function FlightResultsList({
   onDateChange,
 }: FlightResultsListProps) {
   const [expandedFlightId, setExpandedFlightId] = useState<number | null>(null)
-  const [sameFareForAll, setSameFareForAll] = useState(true)
+  const [sameFareForAll, setSameFareForAll] = useState(
+    () => new Set(selection?.productIds.filter(Boolean)).size <= 1,
+  )
   const isListed = (flightId: number | null | undefined) =>
     flights.some((flight) => flight.id === flightId)
   const openFlightId = isListed(expandedFlightId)

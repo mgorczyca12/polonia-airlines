@@ -43,6 +43,17 @@ strip navigates to nearby dates without showing their prices. Cabin/brand labels
 baggage limits, currency and amounts come from actual product/offer responses.
 A priced fare is not guaranteed availability.
 
+Cabin and fare options use horizontal carousels when they overflow. Mouse-wheel
+scrolling moves through the options until an edge is reached, and edge arrows,
+keyboard navigation and touch scrolling provide alternative controls.
+
+When a customer proceeds from flight results to passenger details, the browser
+history entry keeps the search and selected flight/fare product IDs so the
+back-to-flights link can restore them. It contains no passenger or contact
+details. Returning to the results rechecks the selection against the current
+flights and fares before allowing another offer; a directly opened booking
+without that history context instead provides a link to a new search.
+
 ## Guest session and reservation lifecycle
 
 [The web API layer](../../frontend/polonia-web/src/server/web-api/handler.server.ts)

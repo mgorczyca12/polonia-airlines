@@ -3,6 +3,7 @@ import { CircleCheck, Luggage } from 'lucide-react'
 import { describeCheckedBaggage, describeExtraBaggage } from '#/entities/fare'
 import type { CabinFares } from '#/entities/fare'
 import { formatMoney } from '#/shared/lib/formatting'
+import { HorizontalCarousel } from './HorizontalCarousel'
 import styles from './FareOptions.module.scss'
 
 interface FareOptionsProps {
@@ -26,10 +27,10 @@ export function FareOptions({
   onSelect,
 }: FareOptionsProps) {
   return (
-    <div
+    <HorizontalCarousel
+      key={cabin.cabinClass}
+      label={`${cabin.cabinClass} fares`}
       className={styles.options}
-      role="group"
-      aria-label={`${cabin.cabinClass} fares`}
     >
       {cabin.fares.map((fare) => {
         const isSelected = fare.productId === selectedProductId
@@ -99,6 +100,6 @@ export function FareOptions({
           </article>
         )
       })}
-    </div>
+    </HorizontalCarousel>
   )
 }

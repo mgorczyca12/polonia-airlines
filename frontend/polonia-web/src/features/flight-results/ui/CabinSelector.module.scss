@@ -1,14 +1,13 @@
-@use '../../../styles/abstracts/variables' as *;
-@use '../../../styles/abstracts/mixins' as *;
-
 .selector {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  display: flex;
   gap: 0.5rem;
+  min-width: 0;
+  padding: 3px;
 }
 
 .cabin {
   display: flex;
+  flex: 0 0 min(14rem, 100%);
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.625rem 0.875rem;
@@ -18,6 +17,14 @@
   transition:
     border-color 150ms ease,
     background-color 150ms ease;
+
+  &:first-child {
+    margin-inline-start: auto;
+  }
+
+  &:last-child {
+    margin-inline-end: auto;
+  }
 
   &:hover {
     border-color: var(--color-primary-tint-border);
@@ -47,10 +54,4 @@
 .price {
   color: var(--color-text-muted);
   font-size: 0.6875rem;
-}
-
-@include below($bp-sm) {
-  .selector {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

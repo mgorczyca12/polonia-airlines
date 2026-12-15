@@ -130,7 +130,7 @@ export function PassengerDetailsForm({
           size="md"
           disabled={!canContinue}
         >
-          Review reservation
+          Review Reservation
         </Button>
       </div>
     </form>

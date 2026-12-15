@@ -47,11 +47,15 @@ export function selectedProductIds(
  * Fare selection scoped to one set of search results. Changing `resultsKey`
  * (for example the page) discards the previous selection without an effect.
  */
-export function useFareSelection(resultsKey: string, passengerCount: number) {
+export function useFareSelection(
+  resultsKey: string,
+  passengerCount: number,
+  initialSelection: FareSelection | null = null,
+) {
   const [state, setState] = useState<{
     resultsKey: string
     selection: FareSelection | null
-  }>({ resultsKey, selection: null })
+  }>({ resultsKey, selection: initialSelection })
   const selection = state.resultsKey === resultsKey ? state.selection : null
 
   const select = (

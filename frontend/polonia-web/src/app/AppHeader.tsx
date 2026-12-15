@@ -45,7 +45,7 @@ export function AppHeader() {
             to="/"
             aria-current={isBookingFlow ? 'page' : undefined}
           >
-            Book a journey
+            Booking
           </Link>
         </nav>
 

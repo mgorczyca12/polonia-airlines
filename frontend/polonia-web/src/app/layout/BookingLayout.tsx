@@ -5,6 +5,7 @@ interface BookingLayoutProps {
   eyebrow: string
   title: string
   description?: string
+  leading?: ReactNode
   sidebar?: ReactNode
   children: ReactNode
 }
@@ -28,12 +29,14 @@ export function BookingLayout({
   eyebrow,
   title,
   description,
+  leading,
   sidebar,
   children,
 }: BookingLayoutProps) {
   return (
     <div className={styles.page}>
       <header className={styles.heading}>
+        {leading}
         <p className={styles.eyebrow}>{eyebrow}</p>
         <h1 className={styles.title}>{title}</h1>
         {description && <p className={styles.description}>{description}</p>}

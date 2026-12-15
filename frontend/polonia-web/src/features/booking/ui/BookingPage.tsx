@@ -1,9 +1,11 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { Alert, Button, Group, Text } from '@mantine/core'
+import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { BookingLayout } from '#/app/layout/BookingLayout'
 import { isConfirmed } from '#/entities/reservation'
+import { readFlightReturn } from '#/features/flight-search'
 import { errorMessage } from '#/shared/api'
 import type { OfferResponse } from '#/shared/api'
 import { formatUtcDateTime } from '#/shared/lib/formatting'
@@ -16,6 +18,7 @@ import { BookingProgress } from './BookingProgress'
 import { BookingSkeleton } from './BookingSkeleton'
 import { JourneySummary } from './JourneySummary'
 import { ReservationStatus } from './ReservationStatus'
+import styles from './BookingPage.module.scss'
 
 const RETRY_GUIDANCE =
   'Use "Check submission status" before retrying. Retries reuse this offer\'s submission identity.'
@@ -46,6 +49,12 @@ function BookingSession({ offerId }: { offerId: string }) {
   const flightError = flight.error ? errorMessage(flight.error) : null
   const expired = useOfferExpired(offer?.expiresAt)
   const [step, setStep] = useState<BookingFlowStep>('Passengers')
+  const historyState = useRouterState({
+    select: (state) => state.location.state,
+  })
+  const flightReturn = readFlightReturn(
+    'flightReturn' in historyState ? historyState.flightReturn : undefined,
+  )
 
   if (reservation) {
     return (
@@ -98,6 +107,25 @@ function BookingSession({ offerId }: { offerId: string }) {
       <BookingProgress currentStep={step} />
       <BookingLayout
         eyebrow="Polonia Airlines"
+        leading={
+          step === 'Passengers' &&
+          (flightReturn ? (
+            <Link
+              to="/flightlist"
+              search={flightReturn.search}
+              state={(previous) => ({ ...previous, flightReturn })}
+              className={styles.backLink}
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to flights
+            </Link>
+          ) : (
+            <Link to="/" className={styles.backLink}>
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to search
+            </Link>
+          ))
+        }
         title={
           step === 'Review' ? 'Review your reservation.' : 'Who is travelling?'
         }
@@ -155,9 +183,11 @@ function BookingSession({ offerId }: { offerId: string }) {
           </Alert>
         )}
         {content}
-        <Button component={Link} to="/" variant="subtle">
-          Back to search
-        </Button>
+        {step === 'Review' && (
+          <Button component={Link} to="/" variant="subtle">
+            Back to search
+          </Button>
+        )}
       </BookingLayout>
     </>
   )

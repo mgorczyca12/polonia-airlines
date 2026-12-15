@@ -14,10 +14,29 @@ import type { FareSnapshot, ReservationResponse } from '#/shared/api'
 import { renderWithProviders, stubMatchMedia } from '#/shared/testing/render'
 import { BookingPage } from './ui/BookingPage'
 
+let historyState: Record<string, unknown> = {}
+
 vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children, to }: { children?: ReactNode; to?: string }) => (
-    <a href={to}>{children}</a>
+  Link: ({
+    children,
+    to,
+    search,
+    state,
+  }: {
+    children?: ReactNode
+    to?: string
+    search?: object
+    state?: (previous: object) => object
+  }) => (
+    <a
+      href={to}
+      data-search={JSON.stringify(search)}
+      data-state={JSON.stringify(state?.({}))}
+    >
+      {children}
+    </a>
   ),
+  useRouterState: () => historyState,
 }))
 
 vi.mock('#/shared/api', async () => {
@@ -75,6 +94,7 @@ function renderBooking() {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  historyState = {}
   stubMatchMedia()
   vi.mocked(getFlight).mockResolvedValue({
     id: 1,
@@ -164,7 +184,7 @@ describe('reservation submission', () => {
     await waitFor(() =>
       expect(
         screen
-          .getByRole('button', { name: 'Review reservation' })
+          .getByRole('button', { name: 'Review Reservation' })
           .hasAttribute('disabled'),
       ).toBe(false),
     )
@@ -181,9 +201,37 @@ describe('reservation submission', () => {
     fireEvent.change(screen.getByLabelText(/Contact email/), {
       target: { value: 'ada@example.test' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Review reservation' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Review Reservation' }))
     return screen.findByRole('button', { name: 'Reserve without payment' })
   }
+
+  it('links back to the original search with the selected fare', async () => {
+    vi.mocked(recoverReservation).mockResolvedValue(null)
+    const flightReturn = {
+      search: { from: 'ORD', to: 'KRK', departure: '2026-12-01', adults: 1 },
+      flightId: 1,
+      productIds: [fare.productId],
+    }
+    historyState = { flightReturn }
+    renderBooking()
+
+    const link = await screen.findByRole('link', { name: 'Back to flights' })
+    expect(link.getAttribute('href')).toBe('/flightlist')
+    expect(JSON.parse(link.getAttribute('data-search') ?? '{}')).toMatchObject(
+      flightReturn.search,
+    )
+    expect(JSON.parse(link.getAttribute('data-state') ?? '{}')).toMatchObject({
+      flightReturn,
+    })
+  })
+
+  it('offers a search link when opened without prior flight selection', async () => {
+    vi.mocked(recoverReservation).mockResolvedValue(null)
+    renderBooking()
+    expect(
+      await screen.findByRole('link', { name: 'Back to search' }),
+    ).toBeDefined()
+  })
 
   it('adopts a reservation committed by a lost earlier response instead of creating another', async () => {
     vi.mocked(recoverReservation)

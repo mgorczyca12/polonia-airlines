@@ -19,3 +19,5 @@ export type {
   TravellerCounts,
   TripType,
 } from './model/search-params'
+export { readFlightReturn, sameFlightSearch } from './model/flight-return'
+export type { FlightReturn } from './model/flight-return'

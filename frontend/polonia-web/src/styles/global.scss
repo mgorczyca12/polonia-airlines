@@ -4,9 +4,10 @@
 :root {
   /* Light theme */
   --color-bg: #{$linen};
-  --color-surface: #{$cabin-white};
+  --color-surface: #{$cabin-surface};
   --color-surface-subtle: #{$linen};
   --color-border: #{$jet-bridge};
+  --color-input-border: #898985;
 
   --color-text: #{$cabin-ink};
   --color-text-muted: #{$slate-gray};
@@ -80,6 +81,7 @@
   --color-surface: #{$cabin-graphite};
   --color-surface-subtle: #{$night-charcoal};
   --color-border: #{$fog-gray};
+  --color-input-border: #{$fog-gray};
 
   --color-text: #{$polar-white};
   --color-text-muted: #{$mist-gray};
@@ -117,6 +119,22 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   font-family: var(--font-body);
+}
+
+[data-mantine-color-scheme='light'] .mantine-Input-input {
+  &:not(:focus):not([data-expanded]):not([data-error]) {
+    border-color: var(--color-input-border);
+  }
+
+  &::placeholder,
+  &[data-placeholder] {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+}
+
+[data-mantine-color-scheme='light'] .mantine-InputPlaceholder-placeholder {
+  color: var(--color-text-muted);
 }
 
 .polonia-card {

@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { Alert, Button } from '@mantine/core'
 import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -8,7 +8,9 @@ import { BookingProgress, JourneySummary } from '#/features/booking'
 import {
   formatTravellers,
   getSeatedPassengers,
+  readFlightReturn,
   resolveTravellers,
+  sameFlightSearch,
   SearchRecap,
 } from '#/features/flight-search'
 import { errorMessage, FLIGHT_SEARCH_PAGE_SIZE } from '#/shared/api'
@@ -69,15 +71,39 @@ function FlightResults({
   const travellers = resolveTravellers(search)
   const passengers = getSeatedPassengers(travellers)
   const results = useFlightResults(criteria)
+  const historyState = useRouterState({
+    select: (state) => state.location.state,
+  })
+  const returnSelection = readFlightReturn(
+    'flightReturn' in historyState ? historyState.flightReturn : undefined,
+  )
   const fareSelection = useFareSelection(
     JSON.stringify(criteria),
     passengers.length,
+    returnSelection && sameFlightSearch(returnSelection.search, search)
+      ? {
+          flightId: returnSelection.flightId,
+          productIds: returnSelection.productIds,
+        }
+      : null,
   )
   const continueToBooking = useContinueToBooking()
   const { selection, completeProductIds } = fareSelection
   const selectedFlight = results.flights?.find(
     (flight) => flight.id === selection?.flightId,
   )
+  const selectionAvailable =
+    !results.isFirstLoad &&
+    !results.isUpdating &&
+    !results.error &&
+    Boolean(selectedFlight) &&
+    completeProductIds?.every((productId) =>
+      results.fares?.some(
+        (fare) =>
+          fare.flightId === String(selection?.flightId) &&
+          fare.productId === productId,
+      ),
+    )
   const selectedFares = passengers.map((_, index) =>
     results.fares?.find(
       (fare) =>
@@ -91,10 +117,15 @@ function FlightResults({
   const routeLabel = `${getCityName(criteria.from)} → ${getCityName(criteria.to)}`
 
   const continueBooking = () => {
-    if (selection && completeProductIds) {
+    if (selection && completeProductIds && selectionAvailable) {
       continueToBooking.mutate({
         flightId: selection.flightId,
         productIds: completeProductIds,
+        flightReturn: {
+          search,
+          flightId: selection.flightId,
+          productIds: completeProductIds,
+        },
       })
     }
   }
@@ -166,14 +197,25 @@ function FlightResults({
                 {errorMessage(continueToBooking.error)}
               </Alert>
             )}
+            {selection &&
+              !results.isFirstLoad &&
+              !results.isUpdating &&
+              !results.error &&
+              !selectionAvailable &&
+              completeProductIds && (
+                <Alert color="yellow">
+                  The previously selected flight or fare is no longer available.
+                  Please choose a current fare.
+                </Alert>
+              )}
             <Button
               className="polonia-action-button"
               rightSection={<ArrowRight size={17} aria-hidden="true" />}
               loading={continueToBooking.isPending}
-              disabled={!completeProductIds}
+              disabled={!completeProductIds || !selectionAvailable}
               onClick={continueBooking}
             >
-              Review price and add passengers
+              Add Passengers
             </Button>
           </JourneySummary>
         }
