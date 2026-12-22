@@ -22,6 +22,19 @@ which needs these environment variables (see
 | `FLIGHT_API_URL`       | Base URL of flight-service                                                             |
 | `BOOKING_API_URL`      | Base URL of booking-service                                                            |
 
+For local development, Vite reads the repository-root `.env` and `.env.local`
+files (as well as mode-specific files such as `.env.development`). Use
+`.env.local` for local overrides; it is ignored by Git. Existing shell
+environment variables take precedence. Only the server configuration above is
+read into the web server process; secrets are not exposed as client variables.
+
+The repository-root `.env.local` can enable a backend-free UI preview with
+`VITE_POLONIA_WEB_API_MODE=mock`. In this mode, the server returns synthetic
+in-memory flights, fares, offers, and reservations; no backend services or Docker
+are needed. A demo banner is shown, and submissions are never real. Remove that
+setting and configure `FLIGHT_API_URL` and `BOOKING_API_URL` to use running
+backend services instead.
+
 ```shell
 pnpm install
 pnpm dev        # http://localhost:3000

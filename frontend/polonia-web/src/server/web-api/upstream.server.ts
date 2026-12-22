@@ -8,6 +8,7 @@ import {
   retry,
 } from 'cockatiel'
 import { HttpError } from './errors.server'
+import { callMockUpstream } from './mock-upstream.server'
 
 const UPSTREAM_TIMEOUT_MS = 15000
 
@@ -101,6 +102,13 @@ export async function callUpstream({
   guestToken,
   body,
 }: UpstreamRequest): Promise<UpstreamResult> {
+  if (
+    import.meta.env.MODE === 'development' &&
+    process.env.VITE_POLONIA_WEB_API_MODE === 'mock'
+  ) {
+    return callMockUpstream({ service, path, request, body })
+  }
+
   const target = serviceUrl(service, path)
   const signal = AbortSignal.any([
     request.signal,

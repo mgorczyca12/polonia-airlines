@@ -56,12 +56,26 @@ For the web application:
 ```powershell
 Set-Location frontend\polonia-web
 pnpm install --frozen-lockfile
-$env:WEB_SESSION_PASSWORD = [Guid]::NewGuid().ToString('N') + [Guid]::NewGuid().ToString('N')
-$env:WEB_ORIGIN = 'http://localhost:3000'
-$env:FLIGHT_API_URL = 'http://localhost:5114'
-$env:BOOKING_API_URL = 'http://localhost:5180'
 pnpm dev
 ```
+
+The repository includes an ignored root `.env.local` for a backend-free UI
+preview. It sets `VITE_POLONIA_WEB_API_MODE=mock`, a local session password and
+the `http://localhost:3000` origin. Run the same command above to search
+synthetic flights, create offers and complete a simulated reservation without
+starting Docker or backend services. The demo banner makes clear that no real
+booking is made; mock state lasts only until the dev server restarts. Remove
+the mock setting from `.env.local` and set `FLIGHT_API_URL` and
+`BOOKING_API_URL` to use running backend APIs.
+
+The dev server reads the repository-root `.env` and `.env.local` files.
+`.env.example` lists the shared variables; set a random 32+ character
+`WEB_SESSION_PASSWORD` and `WEB_ORIGIN=http://localhost:3000` in `.env.local`
+for local web development. Put `FLIGHT_API_URL=http://localhost:5114` and
+`BOOKING_API_URL=http://localhost:5180` there when using the `http` launch
+profiles. `.env.local` is ignored by Git and overrides `.env`; existing shell
+environment variables take precedence over both. Vite also supports
+mode-specific files such as `.env.development` and `.env.development.local`.
 
 The API URLs above match the `http` launch profiles; use the actual service URLs
 when choosing other profiles. The web server does not disable TLS validation or

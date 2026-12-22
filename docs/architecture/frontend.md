@@ -11,7 +11,7 @@ Desktop and native mobile applications are not present.
 | Route | Current feature |
 | --- | --- |
 | `/` | One-way flight search, airport swap, traveller counts and editorial destination inspiration |
-| `/flightlist` | Real paginated flight search (page in the URL), current USD fares, cabin/fare choice with baggage terms and per-passenger fare selection |
+| `/flightlist` | Real paginated flight search (page in the URL), current USD fares, cabin/fare choice with compact baggage summaries, expandable fare details and per-passenger fare selection |
 | `/booking?offer=...` | Guest offer, passenger details, review, reservation submission, workflow polling and stored PNR summary |
 | `/api/web/*` | Server-only customer API layer; explicitly allowlisted reads and guest checkout operations |
 
@@ -43,9 +43,16 @@ strip navigates to nearby dates without showing their prices. Cabin/brand labels
 baggage limits, currency and amounts come from actual product/offer responses.
 A priced fare is not guaranteed availability.
 
-Cabin and fare options use horizontal carousels when they overflow. Mouse-wheel
-scrolling moves through the options until an edge is reached, and edge arrows,
-keyboard navigation and touch scrolling provide alternative controls.
+Fare cards show a short baggage summary by default. The `Details` control expands
+the available checked-bag count, per-bag weight, extra-bag allowance and extra-bag
+fee on every fare card in the selected cabin. These details use only the baggage
+fields supplied by the fare API. Fare cards are left-aligned and wrap as space
+narrows. The `Compare all fares` button opens a modal showing prices and baggage
+allowances across cabins at every screen size.
+
+Cabin options are left-aligned and use a horizontal carousel when they overflow.
+Mouse-wheel scrolling moves through the options until an edge is reached, and
+edge arrows, keyboard navigation and touch scrolling provide alternative controls.
 
 When a customer proceeds from flight results to passenger details, the browser
 history entry keeps the search and selected flight/fare product IDs so the

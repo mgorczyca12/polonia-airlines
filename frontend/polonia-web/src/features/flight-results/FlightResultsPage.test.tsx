@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import { createOffer, getFares, searchFlights } from '#/shared/api'
@@ -85,16 +91,68 @@ afterEach(() => {
 })
 
 describe('flight results', () => {
-  it('lets keyboard users focus the cabin and fare scrolling regions', async () => {
+  it('lets keyboard users focus the cabin scrolling region', async () => {
     renderPage()
 
     const cabin = await screen.findByRole('group', { name: 'Cabin' })
-    const fares = screen.getByRole('group', { name: 'Economy fares' })
-
     cabin.focus()
     expect(document.activeElement).toBe(cabin)
-    fares.focus()
-    expect(document.activeElement).toBe(fares)
+  })
+
+  it('expands benefit details on every fare card for the selected cabin', async () => {
+    renderPage()
+
+    const details = await screen.findByRole('button', {
+      name: 'Details for all Economy fares',
+    })
+    const fareCards = screen.getByRole('group', { name: 'Economy fares' })
+    expect(details.getAttribute('aria-expanded')).toBe('false')
+    expect(
+      within(fareCards).getAllByText('1 checked bag, up to 23 kg each'),
+    ).toHaveLength(2)
+
+    fireEvent.click(details)
+
+    expect(details.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getAllByText('Checked bags')).toHaveLength(2)
+    expect(screen.getAllByText('Weight per bag')).toHaveLength(2)
+  })
+
+  it('compares fares from all cabins in a closable modal', async () => {
+    vi.mocked(getFares).mockResolvedValue([
+      fare('11111111-1111-1111-1111-111111111111', 'Light', 420),
+      {
+        ...fare('33333333-3333-3333-3333-333333333333', 'Business', 900),
+        cabinId: '2',
+        cabinClass: 'Business',
+      },
+    ])
+    renderPage()
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Select fare' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compare all fares' }))
+
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Compare all fares',
+    })
+    expect(
+      within(dialog).getByRole('columnheader', { name: /Light/ }).textContent,
+    ).toContain('Selected')
+    expect(
+      within(dialog).getByRole('columnheader', { name: /Business/ }),
+    ).toBeDefined()
+    expect(
+      within(dialog).getByRole('region', { name: /Baggage table/ }),
+    ).toBeDefined()
+
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Close fare comparison' }),
+    )
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('dialog', { name: 'Compare all fares' }),
+      ).toBeNull()
+    })
   })
 
   it('prices a fare for every traveller before creating an offer and opening it', async () => {

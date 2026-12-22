@@ -69,11 +69,9 @@ successful seed is refused. Start the backends again using the same Compose file
 you normally use, including telemetry overlays if enabled. Search for ORD to
 KRK or KRK to ORD on one of the printed UTC dates.
 
-To run only the current sample-data frontend (no schemas needed):
-
-```powershell
-docker compose up -d --build --wait polonia-web nginx
-```
+For a backend-free UI preview, use the web app's local mock mode described in
+the [development setup](../docs/architecture/development.md). It runs with
+`pnpm dev` and requires no Docker containers:
 
 The shared backend Dockerfile accepts `SERVICE` as a build argument and preserves
 the root central NuGet package policy. All application runtime images run as
@@ -120,7 +118,8 @@ privacy-filtered. See the [sampling policy and buffering limits](../docs/archite
 Override host ports in `.env` if they conflict with existing local services.
 Container-to-container connections use service names and standard internal ports.
 Nginx forwards the frontend's routes and assets; no SPA/static conversion is made.
-The web app still uses sample data and is not newly wired to backend APIs.
+The normal web app calls the flight and booking services through its server-side
+API layer; use the local mock mode above when those services are not running.
 
 Backend checks verify only that the HTTP listener is reachable, not schema
 readiness or successful business workflows. Nginx's `/health` checks Nginx only;

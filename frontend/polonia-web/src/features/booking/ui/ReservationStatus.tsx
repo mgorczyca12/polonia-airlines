@@ -222,7 +222,8 @@ export function ReservationStatus({
           <Button
             component={Link}
             to="/"
-            variant="subtle"
+            variant="default"
+            className={styles.searchAnother}
             leftSection={<PlaneLanding size={16} aria-hidden="true" />}
           >
             Search For Another Flight

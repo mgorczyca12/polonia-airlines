@@ -1,6 +1,5 @@
-import { UnstyledButton } from '@mantine/core'
-import { ChevronDown, ChevronUp } from 'lucide-react'
-import { useId, useState } from 'react'
+import { Modal, UnstyledButton } from '@mantine/core'
+import { useState } from 'react'
 import { describeCheckedBaggage, describeExtraBaggage } from '#/entities/fare'
 import type { CabinFares, Fare } from '#/entities/fare'
 import { formatMoney } from '#/shared/lib/formatting'
@@ -9,6 +8,7 @@ import styles from './FareBaggageComparison.module.scss'
 interface FareBaggageComparisonProps {
   cabins: CabinFares[]
   selectedProductIds: ReadonlySet<string>
+  triggerClassName: string
 }
 
 const BAGGAGE_ROWS: Array<{ label: string; describe: (fare: Fare) => string }> =
@@ -26,31 +26,31 @@ const BAGGAGE_ROWS: Array<{ label: string; describe: (fare: Fare) => string }> =
 export function FareBaggageComparison({
   cabins,
   selectedProductIds,
+  triggerClassName,
 }: FareBaggageComparisonProps) {
-  const contentId = useId()
-  const [expanded, setExpanded] = useState(false)
+  const [opened, setOpened] = useState(false)
   const fares = cabins.flatMap((cabin) => cabin.fares)
 
   return (
-    <section className={styles.comparison} aria-label="Fare baggage comparison">
+    <>
       <UnstyledButton
-        className={styles.toggle}
-        aria-expanded={expanded}
-        aria-controls={contentId}
-        onClick={() => setExpanded((current) => !current)}
+        className={triggerClassName}
+        aria-haspopup="dialog"
+        onClick={() => setOpened(true)}
       >
-        <span className={styles.title}>Compare baggage allowances</span>
-        <span className={styles.toggleLabel}>
-          {expanded ? 'Hide comparison' : 'Show comparison'}
-          {expanded ? (
-            <ChevronUp size={16} aria-hidden="true" />
-          ) : (
-            <ChevronDown size={16} aria-hidden="true" />
-          )}
-        </span>
+        Compare all fares
       </UnstyledButton>
-
-      <div id={contentId} hidden={!expanded}>
+      <Modal
+        opened={opened}
+        onClose={() => setOpened(false)}
+        title="Compare all fares"
+        closeButtonProps={{ 'aria-label': 'Close fare comparison' }}
+        size="xl"
+        centered
+      >
+        <p className={styles.description}>
+          Compare prices and baggage allowances across cabins.
+        </p>
         <div
           className={styles.tableScroll}
           role="region"
@@ -100,7 +100,7 @@ export function FareBaggageComparison({
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </Modal>
+    </>
   )
 }

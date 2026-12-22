@@ -5,7 +5,6 @@ import type { FlightSummary } from '#/entities/flight'
 import type { SeatedPassenger } from '#/features/flight-search'
 import { formatMoney, formatTime } from '#/shared/lib/formatting'
 import { CabinSelector } from './CabinSelector'
-import { FareBaggageComparison } from './FareBaggageComparison'
 import { FareOptions } from './FareOptions'
 import { FlightTimeline } from './FlightTimeline'
 import { PassengerFareSelector } from './PassengerFareSelector'
@@ -66,6 +65,7 @@ export function FlightResultCard({
   )
   const [activeIndex, setActiveIndex] = useState(Math.max(firstPendingIndex, 0))
   const activeProductId = productIds[activeIndex]
+  const [showFareDetails, setShowFareDetails] = useState(false)
   const [selectedCabin, setSelectedCabin] = useState(() =>
     initialCabin(
       cabins,
@@ -200,6 +200,10 @@ export function FlightResultCard({
               />
               <FareOptions
                 cabin={cabin}
+                cabins={cabins}
+                selectedProductIds={
+                  new Set(productIds.filter((id): id is string => Boolean(id)))
+                }
                 selectedProductId={activeProductId}
                 selectLabel={
                   choosePerPassenger
@@ -209,13 +213,11 @@ export function FlightResultCard({
                 assignedLabels={assignedLabels}
                 reserveAssignmentRow={choosePerPassenger}
                 disabled={disabled}
-                onSelect={handleSelectFare}
-              />
-              <FareBaggageComparison
-                cabins={cabins}
-                selectedProductIds={
-                  new Set(productIds.filter((id): id is string => Boolean(id)))
+                showDetails={showFareDetails}
+                onToggleDetails={() =>
+                  setShowFareDetails((current) => !current)
                 }
+                onSelect={handleSelectFare}
               />
               <p className={styles.footnote}>
                 Current prices per traveller for this flight; children pay the
