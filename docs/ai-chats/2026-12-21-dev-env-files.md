@@ -93,4 +93,26 @@ Load shared and local override environment files when starting the web app with
 - Full `pnpm format` reported 99 formatting warnings, including existing
   formatting in two modified stylesheets; unrelated formatting was not changed.
 
+## Dependency PR and branch cleanup
+
+- Reviewed and squash-merged #64, updating the pinned `gh-aw-actions/setup`
+  action from v1.4.8 to v1.4.12. Confirmed the upstream tag matches the pinned
+  commit and the PR's backend, frontend and dependency-policy checks passed.
+- Fast-forwarded local main to the merge. Deleted the remote branches for
+  merged #65 and #66, the local branch for merged #57, and stale tracking refs;
+  #64's remote branch was already removed by GitHub.
+
+## Agent workflow recompilation
+
+- Updated the local `gh aw` extension to v1.4.12 and regenerated all five
+  agent workflows with the matching compiler and setup-action release. Updated
+  the action cache and dependency update instructions. The generated workflows
+  retain their model settings and pinned setup action.
+- Workflow validation passed with three warnings about the existing
+  `pull_request_target` trigger and unrestricted PR-branch push target.
+  Container-image validation was not performed because the Docker daemon was
+  unavailable. The 46 dependency automation policy tests and
+  `git diff --check` passed.
+- Generated runtime changes have not been verified by a live agent workflow run.
+
 Related: [2026-12-14 frontend walkthrough](./2026-12-14-frontend-walkthrough.md).
