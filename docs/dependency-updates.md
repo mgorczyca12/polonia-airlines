@@ -97,10 +97,10 @@ Tier 1's scheduled runs may comment on and label dependency-labelled items.
 Tier 2's dispatched runs target the supplied PR number and require both
 `dependencies` and `dependency-tier2` labels for those outputs.
 
-Compile changed agent workflows with gh-aw v1.4.12 using
+Compile changed agent workflows with gh-aw v1.5.2 using
 `gh aw compile <workflow-id> --action-mode action`. Verify the generated setup
-action is pinned to the v1.4.12 commit
-`a5fbd5748c0b601934c93f552f0290a7ce16c494`. The firewall version must have a
+action is pinned to the v1.5.2 commit
+`4bcc7135c236032df66ab735a059a9e6f0c23ac2`. The firewall version must have a
 reviewed checksum in that action's release integrity pins; refresh container
 digest pins when changing it. Commit generated lock files together with the
 sources. Runtime agent imports read the profiles from the trusted repository
