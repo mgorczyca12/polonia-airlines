@@ -11,3 +11,13 @@
   tests and `git diff --check` passed.
 - Generated runtime changes have not been verified by a live agent workflow run.
   Remote PR checks must pass before merging.
+
+## Stable release follow-up
+
+- Switched the local `gh aw` extension and all five generated workflows to
+  stable v1.4.8, keeping the `actions/setup-node` v7.2.0 source pins.
+- Verified the setup-action tag and the firewall v0.28.62 integrity checksum
+  entry. The stable setup runtime processes agent-profile imports at runtime.
+- Compilation and validation passed with three existing warnings; all 46
+  dependency policy tests passed. Live execution of the regenerated agent
+  workflows remains to be verified.
